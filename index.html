@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World of Electronics</title>
+    <style>
+        /* Modern CSS Reset & Variables */
+        :root {
+            --primary: #00adb5;
+            --dark-bg: #1a1a2e;
+            --card-bg: #16213e;
+            --text-light: #e2e8f0;
+            --accent: #e94560;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #0f172a;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 26, 46, 0.8), rgba(26, 26, 46, 0.9)), 
+                        radial-gradient(circle, rgba(0,173,181,0.15) 0%, rgba(0,0,0,0) 70%);
+            padding: 100px 20px;
+            text-align: center;
+            border-bottom: 1px solid #2e3d52;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: #94a3b8;
+        }
+
+        /* Container styling */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: #fff;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background-color: var(--primary);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Interactive Component Explorer */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #243b6b;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 173, 181, 0.2);
+            border-color: var(--primary);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+            color: #fff;
+        }
+
+        /* Interactive Ohm's Law Calculator */
+        .calculator-box {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+            border: 1px solid #243b6b;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #94a3b8;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #243b6b;
+            background-color: var(--dark-bg);
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .calc-btn {
+            background-color: var(--primary);
+            color: #1a1a2e;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .calc-btn:hover {
+            background-color: #008f96;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: rgba(0, 173, 181, 0.1);
+            border-left: 4px solid var(--primary);
+            border-radius: 4px;
+            display: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0f172a;
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+            border-top: 1px solid #2e3d52;
+            color: #64748b;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Simplifies mobile view */
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">⚡ ElectroCore</div>
+            <ul class="nav-links">
+                <li><a href="#components">Components</a></li>
+                <li><a href="#calculator">Ohm's Law Calc</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Demystifying <span>Electronics</span></h1>
+        <p>Explore the fundamental building blocks of modern hardware and experiment with simple circuit mathematics instantly.</p>
+    </section>
+
+    <div class="container">
+        
+        <section id="components">
+            <h2 class="section-title">Essential Components</h2>
+            <div class="grid">
+                
+                <div class="card" onclick="alert('Resistors limit current flow and protect sensitive components. Units: Ohms (Ω)')">
+                    <div class="card-icon">阻</div>
+                    <h3>Resistor</h3>
+                    <p>Limits flow of electrical current, dividing voltages, and safeguarding active devices. (Click to learn more)</p>
+                </div>
+
+                <div class="card" onclick="alert('Capacitors temporarily store electrical energy in an electric field. Units: Farads (F)')">
+                    <div class="card-icon">┫┣</div>
+                    <h3>Capacitor</h3>
+                    <p>Stores and releases electrical energy. Excellent for filtering signals and stabilizing power. (Click to learn more)</p>
+                </div>
+
+                <div class="card" onclick="alert('Diodes allow electricity to flow in only one direction. LEDs emit light when doing so!')">
+                    <div class="card-icon">▶|</div>
+                    <h3>Diode & LED</h3>
+                    <p>Acts as a one-way valve for current flow. Light Emitting Diodes convert energy directly to light. (Click to learn more)</p>
+                </div>
+
+                <div class="card" onclick="alert('Transistors act as electronic switches or amplifiers. They form the foundation of microprocessors.')">
+                    <div class="card-icon">⎱</div>
+                    <h3>Transistor</h3>
+                    <p>The master key to digital logic. Works as a miniature electronic switch or an amplifier. (Click to learn more)</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="calculator">
+            <h2 class="section-title">Ohm's Law Calculator</h2>
+            <div class="calculator-box">
+                <p style="margin-bottom: 20px; text-align: center; color: #94a3b8;">
+                    Solve for Voltage ($V$), Current ($I$), or Resistance ($R$) using the formula: $V = I \times R$.
+                </p>
+                
+                <div class="form-group">
+                    <label for="solveFor">What do you want to calculate?</label>
+                    <select id="solveFor" onchange="toggleInputs()">
+                        <option value="V">Voltage (V)</option>
+                        <option value="I">Current (I)</option>
+                        <option value="R">Resistance (R)</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="group-v" style="display:none;">
+                    <label for="val-v">Voltage (Volts)</label>
+                    <input type="number" id="val-v" placeholder="e.g., 5">
+                </div>
+
+                <div class="form-group" id="group-i">
+                    <label for="val-i">Current (Amperes)</label>
+                    <input type="number" id="val-i" placeholder="e.g., 0.02">
+                </div>
+
+                <div class="form-group" id="group-r">
+                    <label for="val-r">Resistance (Ohms)</label>
+                    <input type="number" id="val-r" placeholder="e.g., 220">
+                </div>
+
+                <button class="calc-btn" onclick="calculateOhmsLaw()">Calculate</button>
+
+                <div class="result" id="calc-result"></div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 ElectroCore. Built to inspire curious makers.</p>
+    </footer>
+
+    <script>
+        // Adjusts input fields based on the chosen Ohm's Law variable
+        function toggleInputs() {
+            const solveFor = document.getElementById('solveFor').value;
+            const groupV = document.getElementById('group-v');
+            const groupI = document.getElementById('group-i');
+            const groupR = document.getElementById('group-r');
+
+            // Show all first
+            groupV.style.display = 'block';
+            groupI.style.display = 'block';
+            groupR.style.display = 'block';
+
+            // Hide the variable we want to calculate
+            if (solveFor === 'V') {
+                groupV.style.display = 'none';
+            } else if (solveFor === 'I') {
+                groupI.style.display = 'none';
+            } else if (solveFor === 'R') {
+                groupR.style.display = 'none';
+            }
+            
+            // Clear previous results
+            document.getElementById('calc-result').style.display = 'none';
+        }
+
+        // Run calculation
+        function calculateOhmsLaw() {
+            const solveFor = document.getElementById('solveFor').value;
+            const v = parseFloat(document.getElementById('val-v').value);
+            const i = parseFloat(document.getElementById('val-i').value);
+            const r = parseFloat(document.getElementById('val-r').value);
+            const resultDiv = document.getElementById('calc-result');
+
+            let answer = '';
+
+            if (solveFor === 'V') {
+                if (isNaN(i) || isNaN(r)) {
+                    alert('Please enter values for Current and Resistance');
+                    return;
+                }
+                answer = `Calculated Voltage: <strong>${(i * r).toFixed(2)} Volts</strong>`;
+            } else if (solveFor === 'I') {
+                if (isNaN(v) || isNaN(r) || r === 0) {
+                    alert('Please enter valid values for Voltage and Resistance (cannot be 0)');
+                    return;
+                }
+                answer = `Calculated Current: <strong>${(v / r).toFixed(4)} Amps (${(v / r * 1000).toFixed(1)} mA)</strong>`;
+            } else if (solveFor === 'R') {
+                if (isNaN(v) || isNaN(i) || i === 0) {
+                    alert('Please enter valid values for Voltage and Current (cannot be 0)');
+                    return;
+                }
+                answer = `Calculated Resistance: <strong>${(v / i).toFixed(2)} Ohms (Ω)</strong>`;
+            }
+
+            resultDiv.innerHTML = answer;
+            resultDiv.style.display = 'block';
+        }
+
+        // Run toggle on init to hide Voltage input at start
+        toggleInputs();
+    </script>
+</body>
+</html>
